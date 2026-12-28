@@ -102,7 +102,10 @@ export const updateMe = async (req: Request, res: Response): Promise<void> => {
     let avatarPath;
     if (avatarFile) {
       try {
-        const filename = user?.avatar?.split("/")?.[2];
+        // OAuth avatars are external URLs, not files in our bucket
+        const filename = user?.avatar?.startsWith("/")
+          ? user.avatar.split("/")[2]
+          : undefined;
         if (filename) {
           await deleteFile("books", "avatar/", filename);
         }

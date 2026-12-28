@@ -26,3 +26,14 @@ export interface LoginRequestBody {
   username: string;
   password: string;
 }
+
+export type OAuthProvider = "google" | "github";
+
+export interface OAuthProfile {
+  provider: OAuthProvider;
+  providerUserId: string;
+  /** verified email only; null when the provider has none */
+  email: string | null;
+  username: string;
+  avatar: string | null;
+}
