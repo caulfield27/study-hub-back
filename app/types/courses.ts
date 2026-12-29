@@ -90,3 +90,18 @@ export interface LessonProgressBody {
   position?: unknown;
   duration?: unknown;
 }
+
+/** A started, unfinished course for the "Continue learning" block. */
+export interface ContinueCourse {
+  id: number;
+  slug: string;
+  name: string;
+  poster: string;
+  author: string;
+  lessons_count: number;
+  completed_count: number;
+  last_watched_at: Date;
+  /** 0-based index of the lesson to continue from */
+  lesson_index: number;
+  lesson_name: string;
+}

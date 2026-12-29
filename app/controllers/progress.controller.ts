@@ -1,5 +1,9 @@
 import { Request, Response } from "express";
-import { selectCourseProgress, upsertLessonProgress } from "../models/progress.model";
+import {
+  selectContinueCourses,
+  selectCourseProgress,
+  upsertLessonProgress,
+} from "../models/progress.model";
 import { AppError } from "../types/common";
 import { LessonProgressBody } from "../types/courses";
 
@@ -71,6 +75,22 @@ export const saveLessonProgress = async (
       duration,
     );
     res.status(200).send({ data, message: "Прогресс сохранён" });
+  } catch (e) {
+    sendError(res, e);
+  }
+};
+
+const CONTINUE_LIMIT = 4;
+
+/** GET /api/me/courses — started, unfinished courses with the lesson to continue. */
+export const getContinueCourses = async (req: Request, res: Response): Promise<void> => {
+  try {
+    if (!req.user?.id) {
+      res.status(401).send({ message: "Пользователь не авторизован" });
+      return;
+    }
+    const data = await selectContinueCourses(req.user.id, CONTINUE_LIMIT);
+    res.status(200).send({ data });
   } catch (e) {
     sendError(res, e);
   }

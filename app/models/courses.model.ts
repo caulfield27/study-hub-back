@@ -93,6 +93,8 @@ export async function selectCourses(queries: CoursesQuery): Promise<Course[]> {
         c.rating_avg,
         c.reviews_count,
         c.created_at,
+        json_array_length(c.lessons) AS lessons_count,
+        (c.created_at > now() - interval '30 days') AS is_new,
         JSON_AGG(
           JSON_BUILD_OBJECT(
               'id', cat.id,

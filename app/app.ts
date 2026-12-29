@@ -8,6 +8,7 @@ import authRouter from "./routes/auth.routes";
 import globalRouter from "./routes/global.routes";
 import coursesRouter from "./routes/courses.routes";
 import usersRouter from "./routes/users.routes";
+import statsRouter from "./routes/stats.routes";
 
 const app = express();
 
@@ -21,6 +22,7 @@ app.use("/api/quizes", quizesRouter);
 app.use("/api/courses", coursesRouter);
 app.use('/api/users',usersRouter);
 app.use("/api/search", globalRouter);
+app.use("/api/stats", statsRouter);
 app.use("/api", authRouter);
 
 app.listen(PORT, () => {
