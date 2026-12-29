@@ -74,3 +74,19 @@ export interface CoursePayload {
   categoryIds: number[];
   lessons: CourseLesson[];
 }
+
+export interface LessonProgress {
+  lesson_path: string;
+  /** seconds */
+  position: number;
+  /** seconds */
+  duration: number;
+  completed: boolean;
+  updated_at: Date;
+}
+
+export interface LessonProgressBody {
+  lesson_path?: unknown;
+  position?: unknown;
+  duration?: unknown;
+}
