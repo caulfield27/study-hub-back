@@ -10,6 +10,7 @@ import multer from "multer";
 import authMiddleware from "../middlewares/auth.middleware";
 import { oauthCallback, startOAuth } from "../controllers/oauth.controller";
 import { getContinueCourses } from "../controllers/progress.controller";
+import { getMyQuizResults } from "../controllers/quizes.controller";
 
 const router = Router();
 const upload = multer({ storage: multer.memoryStorage() });
@@ -25,5 +26,6 @@ router.put("/me/password", authMiddleware, handleChangePassport);
 router.put("/me", authMiddleware, upload.array("avatar"), updateMe);
 router.get("/me", authMiddleware, getMe);
 router.get("/me/courses", authMiddleware, getContinueCourses);
+router.get("/me/quiz-results", authMiddleware, getMyQuizResults);
 
 export default router;

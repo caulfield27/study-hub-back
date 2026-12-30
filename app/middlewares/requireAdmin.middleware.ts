@@ -1,6 +1,20 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 
+/** True when the Authorization header carries a valid admin token. */
+export function isAdminToken(header: string | undefined): boolean {
+  if (!header) return false;
+  try {
+    const decoded = jwt.verify(
+      header.startsWith("Bearer") ? header.split(" ")[1] : header,
+      process.env.JWT_SECRET!,
+    ) as { role?: string };
+    return decoded.role === "admin";
+  } catch {
+    return false;
+  }
+}
+
 export const requireAdmin = (
   req: Request,
   res: Response,

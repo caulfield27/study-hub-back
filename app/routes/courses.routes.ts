@@ -18,12 +18,14 @@ import {
   getCourseProgress,
   saveLessonProgress,
 } from "../controllers/progress.controller";
+import { getTopReviews } from "../controllers/reviews.controller";
 
 const router = Router();
 const upload = multer({ storage: multer.memoryStorage() });
 const uploadPoster = upload.fields([{ name: "poster", maxCount: 1 }]);
 
 router.get("/categories", getCategories);
+router.get("/reviews/top", getTopReviews);
 router.post("/categories", requireAdmin, postCategory);
 
 router.post("/upload", requireAdmin, upload.array("file"), uploadFile);

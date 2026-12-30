@@ -105,3 +105,16 @@ export interface ContinueCourse {
   lesson_index: number;
   lesson_name: string;
 }
+
+/** A review shown on the home page, with its author and course. */
+export interface TopReview {
+  id: number;
+  rating: number;
+  comment: string;
+  created_at: Date;
+  username: string;
+  avatar: string | null;
+  course_name: string;
+  course_slug: string;
+  course_poster: string | null;
+}
